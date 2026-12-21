@@ -44,13 +44,13 @@ Partial Class frmUpdateNews
         Me.lblHeader.Name = "lblHeader"
         Me.lblHeader.Size = New System.Drawing.Size(346, 29)
         Me.lblHeader.TabIndex = 0
-        Me.lblHeader.Text = "Version 1.10.0 - What's new?"
+        Me.lblHeader.Text = "Version 1.10.1 - What's new?"
         '
         'pbImprovements
         '
-        Me.pbImprovements.BackgroundImage = Global.Seeloewen_Shutdown.My.Resources.Resources.Update
+        Me.pbImprovements.BackgroundImage = Global.Seeloewen_Shutdown.My.Resources.Resources.update
         Me.pbImprovements.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.pbImprovements.Location = New System.Drawing.Point(18, 172)
+        Me.pbImprovements.Location = New System.Drawing.Point(18, 78)
         Me.pbImprovements.Name = "pbImprovements"
         Me.pbImprovements.Size = New System.Drawing.Size(53, 54)
         Me.pbImprovements.TabIndex = 1
@@ -60,7 +60,7 @@ Partial Class frmUpdateNews
         '
         Me.lblNewsHeader.AutoSize = True
         Me.lblNewsHeader.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNewsHeader.Location = New System.Drawing.Point(80, 56)
+        Me.lblNewsHeader.Location = New System.Drawing.Point(100, 350)
         Me.lblNewsHeader.Name = "lblNewsHeader"
         Me.lblNewsHeader.Size = New System.Drawing.Size(194, 25)
         Me.lblNewsHeader.TabIndex = 2
@@ -70,7 +70,7 @@ Partial Class frmUpdateNews
         '
         Me.lblNews.AutoSize = True
         Me.lblNews.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNews.Location = New System.Drawing.Point(81, 81)
+        Me.lblNews.Location = New System.Drawing.Point(101, 375)
         Me.lblNews.Name = "lblNews"
         Me.lblNews.Size = New System.Drawing.Size(494, 60)
         Me.lblNews.TabIndex = 3
@@ -81,7 +81,7 @@ Partial Class frmUpdateNews
         '
         Me.lblChangelog.AutoSize = True
         Me.lblChangelog.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblChangelog.Location = New System.Drawing.Point(15, 261)
+        Me.lblChangelog.Location = New System.Drawing.Point(17, 174)
         Me.lblChangelog.Name = "lblChangelog"
         Me.lblChangelog.Size = New System.Drawing.Size(218, 16)
         Me.lblChangelog.TabIndex = 7
@@ -92,7 +92,7 @@ Partial Class frmUpdateNews
         Me.llblChangelog.AutoSize = True
         Me.llblChangelog.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.llblChangelog.LinkColor = System.Drawing.Color.Cyan
-        Me.llblChangelog.Location = New System.Drawing.Point(240, 261)
+        Me.llblChangelog.Location = New System.Drawing.Point(242, 174)
         Me.llblChangelog.Name = "llblChangelog"
         Me.llblChangelog.Size = New System.Drawing.Size(73, 16)
         Me.llblChangelog.TabIndex = 8
@@ -109,7 +109,7 @@ Partial Class frmUpdateNews
         Me.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnOK.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnOK.ForeColor = System.Drawing.Color.White
-        Me.btnOK.Location = New System.Drawing.Point(476, 253)
+        Me.btnOK.Location = New System.Drawing.Point(529, 166)
         Me.btnOK.Name = "btnOK"
         Me.btnOK.Size = New System.Drawing.Size(117, 28)
         Me.btnOK.TabIndex = 9
@@ -121,29 +121,30 @@ Partial Class frmUpdateNews
         '
         Me.lblImprovements.AutoSize = True
         Me.lblImprovements.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblImprovements.Location = New System.Drawing.Point(81, 191)
+        Me.lblImprovements.Location = New System.Drawing.Point(81, 89)
         Me.lblImprovements.Name = "lblImprovements"
-        Me.lblImprovements.Size = New System.Drawing.Size(486, 40)
+        Me.lblImprovements.Size = New System.Drawing.Size(527, 60)
         Me.lblImprovements.TabIndex = 12
-        Me.lblImprovements.Text = "A bunch of annoying bugs have been fixed, especially related to the " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Action Hist" &
-    "ory window."
+        Me.lblImprovements.Text = "A few internal changes were made to fix some long standing bugs. Most " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "notably, " &
+    "the animations no longer lock up the software and look smoother." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "The Time Helpe" &
+    "r is now also more accurate."
         '
         'lblImprovementsHeader
         '
         Me.lblImprovementsHeader.AutoSize = True
         Me.lblImprovementsHeader.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblImprovementsHeader.Location = New System.Drawing.Point(80, 166)
+        Me.lblImprovementsHeader.Location = New System.Drawing.Point(80, 64)
         Me.lblImprovementsHeader.Name = "lblImprovementsHeader"
-        Me.lblImprovementsHeader.Size = New System.Drawing.Size(178, 25)
+        Me.lblImprovementsHeader.Size = New System.Drawing.Size(298, 25)
         Me.lblImprovementsHeader.TabIndex = 11
-        Me.lblImprovementsHeader.Text = "Several bug fixes"
+        Me.lblImprovementsHeader.Text = "Small improvements and fixes"
         '
         'lblStar
         '
         Me.lblStar.AutoSize = True
         Me.lblStar.Font = New System.Drawing.Font("Microsoft Sans Serif", 99.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblStar.ForeColor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer))
-        Me.lblStar.Location = New System.Drawing.Point(-8, 56)
+        Me.lblStar.Location = New System.Drawing.Point(12, 350)
         Me.lblStar.Name = "lblStar"
         Me.lblStar.Size = New System.Drawing.Size(116, 152)
         Me.lblStar.TabIndex = 10
@@ -154,7 +155,7 @@ Partial Class frmUpdateNews
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(613, 296)
+        Me.ClientSize = New System.Drawing.Size(669, 208)
         Me.Controls.Add(Me.lblImprovements)
         Me.Controls.Add(Me.lblImprovementsHeader)
         Me.Controls.Add(Me.btnOK)

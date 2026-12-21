@@ -386,7 +386,7 @@ Partial Class frmMain
         Me.lblVersion.Name = "lblVersion"
         Me.lblVersion.Size = New System.Drawing.Size(90, 31)
         Me.lblVersion.TabIndex = 22
-        Me.lblVersion.Text = "1.10.0"
+        Me.lblVersion.Text = "1.10.1"
         '
         'lblHeader
         '

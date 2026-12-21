@@ -23,12 +23,12 @@
     Private Sub LoadLanguage()
         'Translate strings if language german is selected
         If frmMain.language = "German" Then
-            lblHeader.Text = "Version 1.10.0 - Was ist neu?"
+            lblHeader.Text = "Version 1.10.1 - Was ist neu?"
             Text = "Seeloewen Shutdown wurde installiert!"
             lblNewsHeader.Text = "Mehrere neue Funktionen"
             lblNews.Text = "Diese Version fügt die Möglichkeit, seine Aktion nach dem Starten des " + vbNewLine + "Timers nochmal zu ändern, hinzu. Außerdem kann man die Aktion ver-" + vbNewLine + "zögern, wenn Prozesse laufen, oder Profile umbenennen."
-            lblImprovementsHeader.Text = "Einige Fehlerbehebungen"
-            lblImprovements.Text = "Viele nervige Bugs wurden behoben, besonders bezüglich des" + vbNewLine + "Aktionsverlauf-Fensters"
+            lblImprovementsHeader.Text = "Einige Fehlerbehebungen und Verbesserungen"
+            lblImprovements.Text = "Ein paar Änderungen wurden vorgenommen um langjährige Bugs zu beheben." + vbNewLine + "Am nennenswertesten ist dabei, dass die Software während Animationen nicht" + vbNewLine + "mehr hängt und flüssiger läuft. Der Zeithelfer ist nun ebenso akkurater."
             lblChangelog.Text = "Eine genaue Änderungsliste kann im                           gefunden werden"
             btnOK.Text = "Alles klar!"
         End If

@@ -3,8 +3,8 @@ Imports System.IO
 
 Public Class frmMain
     'General variables
-    Private Const version As String = "1.10.0"
-    Private Const verDate As String = "19.02.2024"
+    Private Const version As String = "1.10.1"
+    Private Const verDate As String = "21.12.2026"
     Public Const settingsVersion As Integer = 1
     Private loadedSettingsVersion As Integer
     Private actionRunning As Boolean = False
