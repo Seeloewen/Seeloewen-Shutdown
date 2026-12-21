@@ -489,6 +489,10 @@ Public Class frmMain
                 Case Windows.Forms.DialogResult.Yes
                     WriteToLog("Converting settings to newer version...", "Info")
 
+                    'Create backup of old settings
+                    My.Computer.FileSystem.RenameFile(settingsFile, "Settings.txt.old")
+                    WriteToLog("Backed up old settings!", "Info")
+
                     Dim SettingsTemplate As String() = My.Resources.settings_template.Split(NewLine)
 
                     'Change version to the newest one to avoid further detections
@@ -554,7 +558,7 @@ Public Class frmMain
                     WriteToLog("Loaded and converted settings.", "Info")
                 Case Windows.Forms.DialogResult.No
                     WriteToLog("Ignored settings from newer version. Creating new file, current one will be renamed to settings.old", "Info")
-                    My.Computer.FileSystem.RenameFile(settingsFile, "settings.old")
+                    My.Computer.FileSystem.RenameFile(settingsFile, "Settings.txt.old")
                     My.Computer.FileSystem.WriteAllText(settingsFile, "", False)
                     frmSettings.ResetSettings(settingsFile)
                     LoadSettings()
