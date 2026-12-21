@@ -15,7 +15,8 @@ If you need help or have any questions you can contact Seeloewen on Discord.
 
 The software is licensed under the GNU General Public License v3 which you can find here: https://www.gnu.org/licenses/gpl-3.0.en.html
 
-Seeloewen Shutdown - 2024 by Seeloewen (Louis)
+Seeloewen Shutdown\
+2020 - 2026 by Seeloewen (Louis)
 
 ![Seeloewen_Shutdown_1 10 0_Dark_English](https://github.com/Seeloewen/Seeloewen-Shutdown/assets/74246933/ac641d51-8a6e-471c-a1f3-63b4266e628b)
 
