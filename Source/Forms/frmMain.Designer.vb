@@ -52,8 +52,6 @@ Partial Class frmMain
         Me.lblHeader = New System.Windows.Forms.Label()
         Me.pbGrayBox = New System.Windows.Forms.PictureBox()
         Me.pbLine2 = New System.Windows.Forms.PictureBox()
-        Me.tmrGrayBoxAnimationUp = New System.Windows.Forms.Timer(Me.components)
-        Me.tmrGrayBoxAnimationDown = New System.Windows.Forms.Timer(Me.components)
         Me.lblSelectedAction = New System.Windows.Forms.Label()
         Me.lblSelectedTime = New System.Windows.Forms.Label()
         Me.lblSelectedActionContent = New System.Windows.Forms.Label()
@@ -65,8 +63,6 @@ Partial Class frmMain
         Me.pnlActionRunning = New System.Windows.Forms.Panel()
         Me.lblTimeRemainingContent = New System.Windows.Forms.Label()
         Me.lblTimeRemaining = New System.Windows.Forms.Label()
-        Me.tmrPnlActionRunningAnimationUp = New System.Windows.Forms.Timer(Me.components)
-        Me.tmrPnlActionRunningAnimationDown = New System.Windows.Forms.Timer(Me.components)
         Me.cmsHamburgerButton = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.SettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MinimalisticViewToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -77,14 +73,13 @@ Partial Class frmMain
         Me.pbNotification = New System.Windows.Forms.PictureBox()
         Me.pnlNotification = New System.Windows.Forms.Panel()
         Me.lblNotification = New System.Windows.Forms.Label()
-        Me.tmrPnlNotificationAnimationDown = New System.Windows.Forms.Timer(Me.components)
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.tmrPnlNotificationAnimationUp = New System.Windows.Forms.Timer(Me.components)
         Me.btnSaveProfile = New System.Windows.Forms.Button()
         Me.btnLoadProfile = New System.Windows.Forms.Button()
         Me.llblTimeHelper = New System.Windows.Forms.LinkLabel()
         Me.tmrCheckRunningProcess = New System.Windows.Forms.Timer(Me.components)
         Me.llblEditRunningAction = New System.Windows.Forms.LinkLabel()
+        Me.pnlGrayBox = New System.Windows.Forms.Panel()
         Me.gbLastAction.SuspendLayout()
         CType(Me.pbLine, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlTime.SuspendLayout()
@@ -97,6 +92,7 @@ Partial Class frmMain
         CType(Me.pbNotification, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlNotification.SuspendLayout()
         Me.Panel1.SuspendLayout()
+        Me.pnlGrayBox.SuspendLayout()
         Me.SuspendLayout()
         '
         'rbtnRestart
@@ -406,12 +402,11 @@ Partial Class frmMain
         '
         Me.pbGrayBox.BackgroundImage = Global.Seeloewen_Shutdown.My.Resources.Resources.graybox
         Me.pbGrayBox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.pbGrayBox.Location = New System.Drawing.Point(9, 353)
+        Me.pbGrayBox.Location = New System.Drawing.Point(7, 3)
         Me.pbGrayBox.Name = "pbGrayBox"
         Me.pbGrayBox.Size = New System.Drawing.Size(620, 133)
         Me.pbGrayBox.TabIndex = 23
         Me.pbGrayBox.TabStop = False
-        Me.pbGrayBox.Visible = False
         '
         'pbLine2
         '
@@ -422,14 +417,6 @@ Partial Class frmMain
         Me.pbLine2.Size = New System.Drawing.Size(617, 10)
         Me.pbLine2.TabIndex = 27
         Me.pbLine2.TabStop = False
-        '
-        'tmrGrayBoxAnimationUp
-        '
-        Me.tmrGrayBoxAnimationUp.Interval = 1
-        '
-        'tmrGrayBoxAnimationDown
-        '
-        Me.tmrGrayBoxAnimationDown.Interval = 1
         '
         'lblSelectedAction
         '
@@ -528,7 +515,7 @@ Partial Class frmMain
         Me.pnlActionRunning.Controls.Add(Me.lblRunningTimeContent)
         Me.pnlActionRunning.Controls.Add(Me.lblScheduledTime)
         Me.pnlActionRunning.Controls.Add(Me.lblRunningActionContent)
-        Me.pnlActionRunning.Location = New System.Drawing.Point(44, 529)
+        Me.pnlActionRunning.Location = New System.Drawing.Point(47, 21)
         Me.pnlActionRunning.Name = "pnlActionRunning"
         Me.pnlActionRunning.Size = New System.Drawing.Size(379, 100)
         Me.pnlActionRunning.TabIndex = 41
@@ -554,14 +541,6 @@ Partial Class frmMain
         Me.lblTimeRemaining.Size = New System.Drawing.Size(162, 24)
         Me.lblTimeRemaining.TabIndex = 41
         Me.lblTimeRemaining.Text = "Time remaining:"
-        '
-        'tmrPnlActionRunningAnimationUp
-        '
-        Me.tmrPnlActionRunningAnimationUp.Interval = 1
-        '
-        'tmrPnlActionRunningAnimationDown
-        '
-        Me.tmrPnlActionRunningAnimationDown.Interval = 1
         '
         'cmsHamburgerButton
         '
@@ -656,10 +635,6 @@ Partial Class frmMain
         Me.lblNotification.TabIndex = 46
         Me.lblNotification.Text = "%Notification%"
         '
-        'tmrPnlNotificationAnimationDown
-        '
-        Me.tmrPnlNotificationAnimationDown.Interval = 1
-        '
         'Panel1
         '
         Me.Panel1.Controls.Add(Me.pbIcon)
@@ -671,10 +646,6 @@ Partial Class frmMain
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(626, 68)
         Me.Panel1.TabIndex = 48
-        '
-        'tmrPnlNotificationAnimationUp
-        '
-        Me.tmrPnlNotificationAnimationUp.Interval = 1
         '
         'btnSaveProfile
         '
@@ -737,19 +708,28 @@ Partial Class frmMain
         Me.llblEditRunningAction.Text = "Edit Running Action"
         Me.llblEditRunningAction.Visible = False
         '
+        'pnlGrayBox
+        '
+        Me.pnlGrayBox.Controls.Add(Me.pnlActionRunning)
+        Me.pnlGrayBox.Controls.Add(Me.pbGrayBox)
+        Me.pnlGrayBox.Location = New System.Drawing.Point(1, 501)
+        Me.pnlGrayBox.Name = "pnlGrayBox"
+        Me.pnlGrayBox.Size = New System.Drawing.Size(623, 153)
+        Me.pnlGrayBox.TabIndex = 56
+        '
         'frmMain
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(632, 491)
+        Me.ClientSize = New System.Drawing.Size(632, 489)
+        Me.Controls.Add(Me.btnStartAction)
+        Me.Controls.Add(Me.pnlGrayBox)
         Me.Controls.Add(Me.llblTimeHelper)
         Me.Controls.Add(Me.btnLoadProfile)
         Me.Controls.Add(Me.btnSaveProfile)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.pnlNotification)
-        Me.Controls.Add(Me.btnStartAction)
-        Me.Controls.Add(Me.pnlActionRunning)
         Me.Controls.Add(Me.gbLastAction)
         Me.Controls.Add(Me.pnlTime)
         Me.Controls.Add(Me.lblTime)
@@ -758,7 +738,6 @@ Partial Class frmMain
         Me.Controls.Add(Me.lblSelectedActionContent)
         Me.Controls.Add(Me.lblSelectedTime)
         Me.Controls.Add(Me.lblSelectedAction)
-        Me.Controls.Add(Me.pbGrayBox)
         Me.Controls.Add(Me.pbLine2)
         Me.Controls.Add(Me.llblEditRunningAction)
         Me.Controls.Add(Me.lblAction)
@@ -787,6 +766,7 @@ Partial Class frmMain
         Me.pnlNotification.PerformLayout()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        Me.pnlGrayBox.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -816,8 +796,6 @@ Partial Class frmMain
     Friend WithEvents lblHeader As Label
     Friend WithEvents pbGrayBox As PictureBox
     Friend WithEvents pbLine2 As PictureBox
-    Friend WithEvents tmrGrayBoxAnimationUp As Timer
-    Friend WithEvents tmrGrayBoxAnimationDown As Timer
     Friend WithEvents lblSelectedAction As Label
     Friend WithEvents lblSelectedTime As Label
     Friend WithEvents lblSelectedActionContent As Label
@@ -827,8 +805,6 @@ Partial Class frmMain
     Friend WithEvents lblScheduledTime As Label
     Friend WithEvents lblScheduledAction As Label
     Friend WithEvents pnlActionRunning As Panel
-    Friend WithEvents tmrPnlActionRunningAnimationUp As Timer
-    Friend WithEvents tmrPnlActionRunningAnimationDown As Timer
     Friend WithEvents cmsHamburgerButton As ContextMenuStrip
     Friend WithEvents SettingsToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ChangelogToolStripMenuItem As ToolStripMenuItem
@@ -840,10 +816,8 @@ Partial Class frmMain
     Friend WithEvents MinimalisticViewToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents pbNotification As PictureBox
     Friend WithEvents pnlNotification As Panel
-    Friend WithEvents tmrPnlNotificationAnimationDown As Timer
     Friend WithEvents Panel1 As Panel
     Friend WithEvents lblNotification As Label
-    Friend WithEvents tmrPnlNotificationAnimationUp As Timer
     Friend WithEvents btnShowActionHistory As Button
     Friend WithEvents btnSaveProfile As Button
     Friend WithEvents btnLoadProfile As Button
@@ -852,4 +826,5 @@ Partial Class frmMain
     Friend WithEvents btnSelectProcesses As Button
     Friend WithEvents tmrCheckRunningProcess As Timer
     Friend WithEvents llblEditRunningAction As LinkLabel
+    Friend WithEvents pnlGrayBox As Panel
 End Class

@@ -25,9 +25,6 @@ Public Class frmMain
     Public debugLogTempFile As String = String.Format("{0}\Seeloewen Shutdown\DebugLogTemp", appData)
 
     'Variables used for animations and designs
-    Dim grayBoxNewY As Integer
-    Dim pnlActionRunningNewY As Integer
-    Dim pnlNotificationNewY As Integer
     Dim loadErrorMsgText As String
     Dim loadErrorMsgHeader As String
     Public rtbLog As RichTextBox = New RichTextBox() 'This needs to be reworked!
@@ -41,8 +38,51 @@ Public Class frmMain
     Dim timeDifference As TimeSpan
     Public timeSpan As TimeSpan
 
+    'Graybox and Notification animations
+    Const grayboxHiddenY As Integer = 501
+    Const grayboxShownY As Integer = 353
+    Const notiHiddenY As Integer = 27
+    Const notiShownY As Integer = 65
+
 
     '-- Event Handlers --
+
+    'This is just a temporary fix until the UI rework. It enables double buffering for the control and children to avoid visual artefacts
+    Protected Overrides ReadOnly Property CreateParams As CreateParams
+        Get
+            Dim cp As CreateParams = MyBase.CreateParams
+            cp.ExStyle = cp.ExStyle Or &H2000000  ' WS_EX_COMPOSITED
+            Return cp
+        End Get
+    End Property
+
+    Private Async Sub ToggleGrayBox(show As Boolean)
+        If show = True Then
+            While pnlGrayBox.Top >= grayboxShownY
+                pnlGrayBox.Top -= 2
+                Await Task.Delay(10)
+            End While
+        Else
+            While pnlGrayBox.Top <= grayboxHiddenY
+                pnlGrayBox.Top += 2
+                Await Task.Delay(10)
+            End While
+        End If
+    End Sub
+
+    Private Async Sub ToggleNotiBox(show As Boolean)
+        If show = True Then
+            While pnlNotification.Top <= notiShownY
+                pnlNotification.Top += 2
+                Await Task.Delay(10)
+            End While
+        Else
+            While pnlNotification.Top >= notiHiddenY
+                pnlNotification.Top -= 2
+                Await Task.Delay(10)
+            End While
+        End If
+    End Sub
 
     Private Sub frmMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'Do all main tasks before actually showing the window
@@ -585,10 +625,12 @@ Public Class frmMain
         Else
             tbTime.Enabled = True
             cbxIn.Enabled = True
+            ToggleGrayBox(False)
         End If
         dtpDate.Enabled = False
         cbxIn.SelectedIndex = 1
         dtpDate.CustomFormat = "dd.MM.yyyy HH:mm:ss"
+        ToggleNotiBox(False)
     End Sub
 
     Private Sub ShowUpdateNews()
@@ -747,18 +789,7 @@ Public Class frmMain
             End If
 
             'Animate graybox
-            pbGrayBox.Top = 550
-            grayBoxNewY = 550
-            pnlActionRunning.Top = 550
-            pnlActionRunningNewY = 550
-            pbGrayBox.Show()
-            If My.Settings.EnableAnimations = True Then
-                tmrGrayBoxAnimationUp.Enabled = True
-                tmrPnlActionRunningAnimationUp.Enabled = True
-            Else
-                pbGrayBox.Top = 353
-                pnlActionRunning.Top = 366
-            End If
+            ToggleGrayBox(True)
             llblEditRunningAction.Show()
 
             'Disable input
@@ -1109,19 +1140,7 @@ Public Class frmMain
                         btnStartAction.Text = "Aktion stoppen"
                     End If
 
-                    'Animations for graybox etc.
-                    pbGrayBox.Top = 550
-                    grayBoxNewY = 550
-                    pnlActionRunning.Top = 550
-                    pnlActionRunningNewY = 550
-                    pbGrayBox.Show()
-                    If My.Settings.EnableAnimations = True Then
-                        tmrGrayBoxAnimationUp.Enabled = True
-                        tmrPnlActionRunningAnimationUp.Enabled = True
-                    Else
-                        pbGrayBox.Top = 353
-                        pnlActionRunning.Top = 366
-                    End If
+                    ToggleGrayBox(True)
                     actionRunning = True
                     llblEditRunningAction.Show()
 
@@ -1187,13 +1206,7 @@ Public Class frmMain
                 End If
 
                 'Animations for graybox etc.
-                pbGrayBox.Top = 550
-                grayBoxNewY = 550
-                pnlActionRunning.Top = 550
-                pnlActionRunningNewY = 550
-                pbGrayBox.Show()
-                tmrGrayBoxAnimationUp.Enabled = True
-                tmrPnlActionRunningAnimationUp.Enabled = True
+                ToggleGrayBox(True)
                 actionRunning = True
 
                 'Disable input
@@ -1242,17 +1255,7 @@ Public Class frmMain
         End If
 
         'Animations for graybox etc.
-        pbGrayBox.Top = 347
-        grayBoxNewY = 347
-        pnlActionRunning.Top = 350
-        pnlActionRunningNewY = 350
-        If My.Settings.EnableAnimations = True Then
-            tmrGrayBoxAnimationDown.Enabled = True
-            tmrPnlActionRunningAnimationDown.Enabled = True
-        Else
-            pbGrayBox.Top = 500
-            pnlActionRunning.Top = 500
-        End If
+        ToggleGrayBox(False)
         actionRunning = False
         llblEditRunningAction.Hide()
 
@@ -1278,20 +1281,11 @@ Public Class frmMain
     Public Async Sub ShowNotification(text As String)
         'Shows notification box at the top, String will be the displayed message
         If My.Settings.ShowNotifications = True Then
-            tmrPnlNotificationAnimationDown.Enabled = False
-            tmrPnlNotificationAnimationUp.Enabled = False
             lblNotification.Text = text
-            pnlNotification.Top = 20
-            pnlNotificationNewY = 20
-            If My.Settings.EnableAnimations = True Then
-                tmrPnlNotificationAnimationDown.Enabled = True
-            Else
-                pnlNotification.Top = 66
-                pnlNotificationNewY = 66
-                Await Task.Delay(2500)
-                pnlNotification.Top = 20
-                pnlNotificationNewY = 20
-            End If
+
+            ToggleNotiBox(True)
+            Await Task.Delay(2500)
+            ToggleNotiBox(False)
         End If
     End Sub
 
@@ -1353,65 +1347,6 @@ Public Class frmMain
         WriteToLog("Getting profiles for frmMain.", "Info")
         If path.Trim().Length = 0 Then
             Return
-        End If
-    End Sub
-
-    '-- Animations --
-
-    Private Async Sub PnlNotificationAnimationDown(sender As Object, e As EventArgs) Handles tmrPnlNotificationAnimationDown.Tick
-        If pnlNotification.Top <= 66 Then
-            pnlNotificationNewY = pnlNotificationNewY + 3
-            pnlNotification.Top = pnlNotificationNewY
-        Else
-            tmrPnlNotificationAnimationDown.Enabled = False
-            Await Task.Delay(2500)
-            tmrPnlNotificationAnimationUp.Enabled = True
-        End If
-    End Sub
-
-    Private Sub PnlNotificationAnimationUp(sender As Object, e As EventArgs) Handles tmrPnlNotificationAnimationUp.Tick
-        If pnlNotification.Top >= 20 Then
-            pnlNotificationNewY = pnlNotificationNewY - 3
-            pnlNotification.Top = pnlNotificationNewY
-        Else
-            tmrPnlNotificationAnimationUp.Enabled = False
-        End If
-    End Sub
-
-    Private Sub GrayBoxAnimationUp(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tmrGrayBoxAnimationUp.Tick
-        If pbGrayBox.Top >= 353 Then
-            grayBoxNewY = grayBoxNewY - 10
-            pbGrayBox.Top = grayBoxNewY - 10
-        Else
-            tmrGrayBoxAnimationUp.Enabled = False
-        End If
-    End Sub
-
-    Private Sub GrayBoxAnimationDown(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tmrGrayBoxAnimationDown.Tick
-        If pbGrayBox.Top <= 500 Then
-            grayBoxNewY = grayBoxNewY + 10
-            pbGrayBox.Top = grayBoxNewY
-        Else
-            tmrGrayBoxAnimationDown.Enabled = False
-            pbGrayBox.Visible = False
-        End If
-    End Sub
-
-    Private Sub PnlActionRunningAnimationUp(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tmrPnlActionRunningAnimationUp.Tick
-        If pnlActionRunning.Top >= 366 Then
-            pnlActionRunningNewY = pnlActionRunningNewY - 10
-            pnlActionRunning.Top = pnlActionRunningNewY
-        Else
-            tmrPnlActionRunningAnimationUp.Enabled = False
-        End If
-    End Sub
-
-    Private Sub PnlActionRunningAnimationDown(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tmrPnlActionRunningAnimationDown.Tick
-        If pnlActionRunning.Top <= 500 Then
-            pnlActionRunningNewY = pnlActionRunningNewY + 10
-            pnlActionRunning.Top = pnlActionRunningNewY
-        Else
-            tmrPnlActionRunningAnimationDown.Enabled = False
         End If
     End Sub
 
